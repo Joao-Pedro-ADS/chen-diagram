@@ -1,11 +1,11 @@
-# chen-draw
+# Chen Diagram
 
-Um **build local do Excalidraw** com um extra: aponte para um banco de dados e
-ele faz a introspecção do schema e desenha o **diagrama entidade-relacionamento
-em notação de Chen** direto no canvas. Depois de desenhado é Excalidraw puro —
-mover, reestilizar, anotar, exportar para PNG/SVG/`.excalidraw`.
+Ferramenta local para visualizar bancos de dados relacionais em notação entidade-relacionamento de Chen. A aplicação realiza a introspecção do esquema, identifica entidades, atributos e relacionamentos e gera um diagrama editável no Excalidraw.
 
----
+O projeto combina uma API Node.js/Express, uma interface React e um módulo de transformação de esquemas relacionais em modelos conceituais. Suporta PostgreSQL, MySQL/MariaDB, SQLite e SQL Server.
+
+A interpretação de entidades fracas e relacionamentos depende das restrições declaradas no banco e pode exigir revisão manual do diagrama.
+
 
 ## Requisitos
 
@@ -21,8 +21,9 @@ node --version   # precisa ser >= 22
 ## Instalação
 
 ```bash
-cd /home/joaop/dev/tools/chen-draw
-npm install
+git clone https://github.com/Joao-Pedro-ADS/chen-diagram.git
+cd chen-diagram
+npm ci
 ```
 
 Se o `npm install` reclamar de *install scripts* do esbuild:
@@ -80,7 +81,7 @@ npm run sample-db
 ```
 
 Depois, no painel da UI: engine **SQLite** → campo "caminho do arquivo no
-servidor" → `/home/joaop/dev/tools/chen-draw/sample.db` → **Gerar diagrama**.
+servidor" → o caminho absoluto de `sample.db` na pasta do projeto → **Gerar diagrama**.
 (Ou selecione o arquivo pelo seletor de upload.)
 
 ---
@@ -122,7 +123,7 @@ tabelas.
 | SQL Server    | `mssql`         | via `sys.*` |
 
 Os drivers SQL são `optionalDependencies` — o `npm install` baixa todos, mas se
-um falhar ao compilar os outros continuam funcionando. SQLite sempre funciona.
+um falhar ao compilar os outros continuam funcionando. SQLite utiliza o módulo nativo da versão compatível do Node.js.
 
 Se aparecer *"O driver 'X' não está instalado"*:
 
@@ -148,9 +149,9 @@ npm install mssql       # SQL Server
 
 ---
 
-## Credenciais e segurança
+## Credenciais e segurança (uso local)
 
-- O servidor escuta **somente em 127.0.0.1**.
+- Por padrão, o servidor é destinado ao uso local em `127.0.0.1`. Não exponha a aplicação à internet sem revisar os controles de acesso.
 - As credenciais são usadas em uma única requisição de introspecção, nunca
   gravadas em disco, nunca logadas (o log redige `password` / `connectionString`).
 - Um arquivo SQLite enviado é escrito no diretório temporário do SO e apagado
